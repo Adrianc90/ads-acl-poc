@@ -1,0 +1,112 @@
+/* ─── Wrapper ─────────────────────────────────────────────────── */
+.ad-slot {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  /* min-height keeps the slot visible even in empty/error states */
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Demo badge ──────────────────────────────────────────────── */
+.ad-slot__badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-ad-badge);
+  padding: 2px 7px;
+  border-radius: 4px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ─── Loading skeleton ────────────────────────────────────────── */
+.ad-slot__skeleton {
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(
+    90deg,
+    var(--color-border) 25%,
+    #f1f5f9 50%,
+    var(--color-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Error / Empty ───────────────────────────────────────────── */
+.ad-slot__error,
+.ad-slot__empty {
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.ad-slot__error {
+  color: #dc2626;
+}
+
+/* ─── Creative: image ─────────────────────────────────────────── */
+.ad-slot__link {
+  display: block;
+  line-height: 0;   /* removes bottom gap under inline img */
+}
+
+.ad-slot__img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ─── Creative: HTML ──────────────────────────────────────────── */
+.ad-slot__html {
+  padding: 8px;
+}
+
+/* ─── Placeholder (when image 404s) ──────────────────────────── */
+.ad-slot__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 24px 16px;
+  background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%);
+  color: var(--color-accent);
+  line-height: 1.3;
+  text-decoration: none;
+  transition: filter 0.15s;
+}
+
+.ad-slot__placeholder:hover {
+  filter: brightness(0.96);
+  text-decoration: none;
+}
+
+.ad-slot__placeholder-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ad-slot__placeholder-size {
+  font-size: 11px;
+  opacity: 0.7;
+}
